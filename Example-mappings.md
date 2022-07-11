@@ -23,3 +23,15 @@ function(lines, opts)
   end
 end
 ```
+
+### Searching with Telescope
+
+```lua
+function(lines)
+  -- Multiple lines can't be searched for
+  if #lines > 1 then
+    return
+  end
+  require("telescope.builtin").grep_string({ search = lines[1] })
+end
+```
