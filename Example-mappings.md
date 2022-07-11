@@ -24,7 +24,7 @@ function(lines, opts)
 end
 ```
 
-### Searching with Telescope
+### Searching with [Telescope][telescope]
 
 ```lua
 function(lines)
@@ -35,3 +35,5 @@ function(lines)
   require("telescope.builtin").grep_string({ search = lines[1] })
 end
 ```
+
+[telescope]: https://github.com/nvim-telescope/telescope.nvim
