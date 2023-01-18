@@ -36,4 +36,17 @@ function(lines)
 end
 ```
 
+### Adding a Markdown style header
+```lua
+function(lines)
+	if lines[1]:sub(1, 1) == "#" then
+		lines[1] = "#" .. lines[1]
+	else
+		lines[1] = "# " .. lines[1]
+	end
+	return lines
+end
+
+```
+
 [telescope]: https://github.com/nvim-telescope/telescope.nvim
