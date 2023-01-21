@@ -1,7 +1,7 @@
 ### Sorting
 
 ```lua
-function(lines, opts)
+local function sort(lines, opts)
   -- We don't care about anything non alphanumeric here
   local sort_without_leading_space = function(a, b)
     -- true = a then b
@@ -22,23 +22,27 @@ function(lines, opts)
     return lines
   end
 end
+
+require("yop").op_map({ "n", "v" }, "gs", sort)
 ```
 
 ### Searching with [Telescope][telescope]
 
 ```lua
-function(lines)
+local function search(lines)
   -- Multiple lines can't be searched for
   if #lines > 1 then
     return
   end
   require("telescope.builtin").grep_string({ search = lines[1] })
 end
+
+require("yop").op_map({ "n", "v" }, "<leader>s", search)
 ```
 
 ### Adding a Markdown style header
 ```lua
-function(lines)
+local function heading(lines)
 	if lines[1]:sub(1, 1) == "#" then
 		lines[1] = "#" .. lines[1]
 	else
@@ -47,6 +51,19 @@ function(lines)
 	return lines
 end
 
+require("yop").op_map("n", "<leader>#", heading, { linewise = true })
+```
+
+### Search help docs with a mapping
+````lua
+local function help(lines)
+	if #lines > 1 then
+		return
+	end
+	vim.cmd(":h " .. lines[1])
+end
+
+require("yop").op_map({ "n", "v" }, "K", help)
 ```
 
 [telescope]: https://github.com/nvim-telescope/telescope.nvim
