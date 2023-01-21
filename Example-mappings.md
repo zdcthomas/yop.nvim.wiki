@@ -55,7 +55,7 @@ require("yop").op_map("n", "<leader>#", heading, { linewise = true })
 ```
 
 ### Search help docs with a mapping
-````lua
+```lua
 local function help(lines)
 	if #lines > 1 then
 		return
